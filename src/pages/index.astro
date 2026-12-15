@@ -1,17 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { PAGES, PERSON } from '../consts';
+import { PAGES, PERSON, LINKS, SITE } from '../consts';
+
+// Ties the home page (the page that ranks for the name) to the Person entity.
+const homePage = {
+  '@type': 'WebPage',
+  '@id': `${SITE.url}/#webpage`,
+  url: `${SITE.url}/`,
+  name: PAGES.home.title,
+  description: PAGES.home.description,
+  inLanguage: SITE.lang,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@id': `${SITE.url}/#person` },
+  mainEntity: { '@id': `${SITE.url}/#person` },
+};
 ---
 
-<BaseLayout title={PAGES.home.title} description={PAGES.home.description}>
+<BaseLayout title={PAGES.home.title} description={PAGES.home.description} schema={[homePage]}>
   <section class="home">
     <h1>{PERSON.name}</h1>
     <p class="subtitle">{PERSON.headline}</p>
     <p class="lead">
-      I lead engineering teams that build large-scale streaming platforms, and I help teams adopt
-      AI-driven development and agentic AI to ship better software, faster. People and culture come
-      first.
+      At <strong>Skydance</strong> (formerly Warner Bros. Discovery) I lead engineering teams that build
+      large-scale streaming platforms. I help teams adopt AI-driven development and agentic AI to ship
+      better software, faster. People and culture come first.
+    </p>
+    <p>
+      Before Skydance, I helped build the company-wide data platform at <strong>Delivery Hero</strong>,
+      which I presented on <a href={LINKS.awsVideo} rel="noopener" target="_blank">AWS <em>This Is My Architecture</em></a>.
+      Earlier, I helped <strong>Zalando</strong> scale its product services.
     </p>
     <p><a href="/about/">More about me →</a></p>
     <SocialLinks size={20} />

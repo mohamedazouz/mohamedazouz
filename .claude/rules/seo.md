@@ -26,8 +26,7 @@ Performance (target Lighthouse 100):
   asking the user first.
 - Images: SVG where possible; raster images optimised and with `width`/`height` + `alt`.
 
-Keyword set (use naturally): Engineering Leader, Senior Engineering Manager, Engineering
-Manager, Head of Engineering, engineering leadership, AI-driven development, agentic AI,
+Keyword set (use naturally): Engineering Leader, Engineering Manager, Head of Engineering, engineering leadership, AI-driven development, agentic AI,
 AI agents, AI in engineering, streaming infrastructure, video streaming, CDN, platform
 engineering, distributed systems, cloud, SRE, London, UK, Europe.
 

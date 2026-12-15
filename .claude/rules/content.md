@@ -5,7 +5,7 @@
 - First person, plain British English ("organise", "colour", "programme").
 - Senior-leadership tone: people and culture first, outcomes over activity, confident but
   never boastful. Short sentences. No buzzword lists.
-- Keywords (engineering leader, senior engineering manager, agentic AI, AI-driven
+- Keywords (engineering leader, engineering manager, agentic AI, AI-driven
   development, streaming, London) must read naturally — never keyword-stuff.
 
 ## Confidentiality (REQUIRED)
@@ -23,8 +23,14 @@ Never publish:
 - The site is personal marketing only. **No "open to work", "open to roles",
   "looking for opportunities" or any job-seeking wording** — not in copy, meta or JSON-LD.
 - Current employer: **Skydance** (formerly Warner Bros. Discovery — same role, new owner).
-- Headline titles: "Senior Engineering Manager · Engineering Leader". Career timeline keeps
-  actual held titles so it matches LinkedIn.
+- One headline everywhere (Home, About, OG image), from `PERSON.headline`:
+  "Engineering Leader · Agentic AI · Platforms at Scale · London". Keep it broad: no single
+  domain (e.g. not "Streaming" alone) and no title claim.
+- No "Senior" in visible headlines or titles: Skydance is the current job, so any visible
+  title reads as the Skydance title. Anything that states the title held at Skydance (JSON-LD
+  `jobTitle`, which sits next to `worksFor`, and any "… at Skydance" copy or meta) uses the
+  actual title, **Engineering Manager**, matching LinkedIn. Career timeline keeps actual
+  held titles.
 
 ## Articles
 
