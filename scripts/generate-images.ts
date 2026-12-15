@@ -16,8 +16,8 @@ const og = `
   <rect width="1200" height="630" fill="${BG}"/>
   <text x="96" y="150" font-family="${MONO}" font-size="24" letter-spacing="3" fill="${ACCENT}">// MOHAMEDAZOUZ.COM</text>
   <text x="96" y="300" font-family="${SANS}" font-size="92" font-weight="700" fill="${TEXT}">${PERSON.name}<tspan fill="${ACCENT}" font-weight="400"> ▍</tspan></text>
-  <text x="96" y="380" font-family="${SANS}" font-size="40" fill="${TEXT}">Engineering Leader · Senior Engineering Manager</text>
-  <text x="96" y="436" font-family="${SANS}" font-size="34" fill="${MUTED}">Streaming platforms at scale · Agentic AI</text>
+  <text x="96" y="380" font-family="${SANS}" font-size="40" fill="${TEXT}">Engineering Leader · Agentic AI</text>
+  <text x="96" y="436" font-family="${SANS}" font-size="34" fill="${MUTED}">Platforms at scale · People and culture first</text>
   <line x1="96" y1="510" x2="1104" y2="510" stroke="${RULE}" stroke-width="2"/>
   <text x="96" y="560" font-family="${MONO}" font-size="24" letter-spacing="2" fill="${MUTED}">LONDON, UK</text>
   <circle cx="1092" cy="552" r="9" fill="${ACCENT}"/>

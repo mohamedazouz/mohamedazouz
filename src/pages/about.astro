@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PAGES, CAREER, LINKS, SITE } from '../consts';
+import { PAGES, CAREER, LINKS, SITE, PERSON } from '../consts';
 
 const profilePage = {
   '@type': 'ProfilePage',
@@ -23,7 +23,7 @@ const profilePage = {
 >
   <article>
     <h1>About</h1>
-    <p class="subtitle">Engineering leader · Streaming platforms · AI-driven engineering</p>
+    <p class="subtitle">{PERSON.headline}</p>
 
     <p>
       I'm an engineering leader based in London, with more than 15 years in software. My career has

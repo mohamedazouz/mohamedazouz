@@ -7,15 +7,18 @@ export const SITE = {
   locale: 'en_GB',
   lang: 'en-GB',
   ogImage: '/og.png',
-  ogImageAlt: 'Mohamed Azouz · Engineering Leader · Streaming & Agentic AI · London',
+  ogImageAlt: 'Mohamed Azouz · Engineering Leader · Agentic AI · Platforms at Scale · London',
 } as const;
 
 export const PERSON = {
   name: 'Mohamed Azouz',
   givenName: 'Mohamed',
   familyName: 'Azouz',
-  headline: 'Senior Engineering Manager · Engineering Leader · London',
-  jobTitle: 'Senior Engineering Manager',
+  // Headline is positioning, shown on Home and About: broad on purpose (no single domain,
+  // no title claim). jobTitle sits next to worksFor (Skydance) in JSON-LD, so it is the
+  // actual title held there.   keeps each phrase on one line when it wraps on mobile.
+  headline: 'Engineering Leader · Agentic AI · Platforms at Scale · London',
+  jobTitle: 'Engineering Manager',
   description:
     'Engineering leader in London building large-scale streaming platforms and championing AI-driven development and agentic AI. People and culture first.',
   email: 'me@mohamedazouz.com',
@@ -53,15 +56,27 @@ export const LINKS = {
   awsVideo: 'https://www.youtube.com/watch?v=pOsngPbuzrU',
 } as const;
 
+// Public AWS "This Is My Architecture" episode that Mohamed presented (on AWS's YouTube
+// channel). Marked up as Person.subjectOf so search engines tie the name to this person.
+export const AWS_VIDEO = {
+  name: 'Delivery Hero: Build a Single Source of Truth for all Company Data',
+  description:
+    "AWS This Is My Architecture: Mohamed Azouz explains Delivery Hero's company-wide data platform on AWS.",
+  url: LINKS.awsVideo,
+  thumbnailUrl: 'https://i.ytimg.com/vi/pOsngPbuzrU/hqdefault.jpg',
+  uploadDate: '2018-12-31',
+  publisher: 'Amazon Web Services',
+} as const;
+
 // Per-page SEO copy. Titles < 60 chars, descriptions 150–160 chars.
 export const PAGES = {
   home: {
     title: 'Mohamed Azouz · Engineering Leader & AI, London',
     description:
-      'Mohamed Azouz is a London-based engineering leader and senior engineering manager building large-scale streaming platforms and championing agentic AI.',
+      'Mohamed Azouz is a London-based engineering manager at Skydance, leading teams that build large-scale video streaming platforms and championing agentic AI.',
   },
   about: {
-    title: 'About Mohamed Azouz · Senior Engineering Manager',
+    title: 'About Mohamed Azouz · Engineering Leader in London',
     description:
       'Engineering leader with 15+ years across Skydance, Delivery Hero and Zalando. People-first leadership, streaming at scale and agentic AI in engineering.',
   },

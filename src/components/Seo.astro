@@ -1,5 +1,5 @@
 ---
-import { SITE, PERSON, LINKS } from '../consts';
+import { SITE, PERSON, LINKS, AWS_VIDEO } from '../consts';
 
 interface Props {
   title: string;
@@ -63,7 +63,17 @@ const graph = {
       },
       knowsAbout: PERSON.knowsAbout,
       knowsLanguage: ['English', 'Arabic'],
-      sameAs: [LINKS.linkedin, LINKS.github, LINKS.awsVideo],
+      sameAs: [LINKS.linkedin, LINKS.github],
+      subjectOf: {
+        '@type': 'VideoObject',
+        name: AWS_VIDEO.name,
+        description: AWS_VIDEO.description,
+        url: AWS_VIDEO.url,
+        thumbnailUrl: AWS_VIDEO.thumbnailUrl,
+        uploadDate: AWS_VIDEO.uploadDate,
+        publisher: { '@type': 'Organization', name: AWS_VIDEO.publisher },
+        actor: { '@id': personId },
+      },
     },
     ...schema,
   ],
