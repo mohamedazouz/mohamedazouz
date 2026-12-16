@@ -15,8 +15,9 @@ const walk = (d: string): string[] =>
   });
 
 const attr = (html: string, re: RegExp) => html.match(re)?.[1]?.trim();
+// &amp; is decoded last so "&amp;lt;" stays "&lt;" (no double unescaping).
 const decode = (s = '') =>
-  s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 if (!existsSync(DIST)) {
   console.error('dist/ not found — run `bun run build` first.');
@@ -46,7 +47,8 @@ for (const file of pages) {
   else if (title.length > 60) err(rel, `title ${title.length} chars (>60): "${title}"`);
   if (!desc) err(rel, 'missing meta description');
   else if (desc.length < 120 || desc.length > 160) err(rel, `description ${desc.length} chars (want 120–160)`);
-  if (!canonical?.startsWith(SITE)) err(rel, `bad canonical: ${canonical}`);
+  // Trailing slash so a look-alike host (mohamedazouz.com.example) cannot pass.
+  if (!canonical?.startsWith(`${SITE}/`)) err(rel, `bad canonical: ${canonical}`);
   if (h1s !== 1) err(rel, `${h1s} <h1> elements (want 1)`);
   for (const p of ['og:title', 'og:description', 'og:image', 'og:url']) {
     if (!html.includes(`property="${p}"`)) err(rel, `missing ${p}`);
@@ -55,10 +57,10 @@ for (const file of pages) {
   if (!/<html lang="en-GB"/.test(html)) err(rel, 'missing lang="en-GB"');
 
   // Near-zero-JS rule: only JSON-LD and the two tiny inline theme scripts are allowed.
-  const scripts = html.match(/<script\b[^>]*>/g) ?? [];
+  const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
   for (const s of scripts)
     if (!s.includes('application/ld+json') && !s.includes('data-theme-script')) err(rel, `unexpected script: ${s}`);
-  if (/<script\b[^>]*\bsrc=/.test(html)) err(rel, 'external script found');
+  if (/<script\b[^>]*\bsrc=/i.test(html)) err(rel, 'external script found');
 
   // JSON-LD must parse and contain a Person.
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
