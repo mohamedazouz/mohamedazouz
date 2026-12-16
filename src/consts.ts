@@ -63,8 +63,10 @@ export const AWS_VIDEO = {
   description:
     "AWS This Is My Architecture: Mohamed Azouz explains Delivery Hero's company-wide data platform on AWS.",
   url: LINKS.awsVideo,
+  embedUrl: 'https://www.youtube.com/embed/pOsngPbuzrU',
   thumbnailUrl: 'https://i.ytimg.com/vi/pOsngPbuzrU/hqdefault.jpg',
-  uploadDate: '2018-12-31',
+  // Google requires a full ISO 8601 datetime with time zone (value from the YouTube page).
+  uploadDate: '2018-12-31T10:24:45-08:00',
   publisher: 'Amazon Web Services',
 } as const;
 
