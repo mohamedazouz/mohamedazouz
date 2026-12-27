@@ -28,7 +28,7 @@ const blogPosting = {
   inLanguage: SITE.lang,
   author: { '@id': `${SITE.url}/#person` },
   publisher: { '@id': `${SITE.url}/#person` },
-  image: new URL(SITE.ogImage, SITE.url).href,
+  image: new URL(post.data.image ?? SITE.ogImage, SITE.url).href,
 };
 ---
 
@@ -36,6 +36,9 @@ const blogPosting = {
   title={title}
   description={post.data.description}
   ogType="article"
+  image={post.data.image}
+  imageAlt={post.data.imageAlt}
+  publishedTime={post.data.date.toISOString()}
   schema={[blogPosting]}
 >
   <article>
