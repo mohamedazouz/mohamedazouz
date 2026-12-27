@@ -1,0 +1,33 @@
+name: Needs human
+
+# Fails while a pull request has the "needs-human" label, so an open high-risk
+# question blocks the merge. It only blocks if "needs-human" is a required check.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled, ready_for_review]
+
+permissions:
+  pull-requests: read
+
+# The newest event decides.
+concurrency:
+  group: needs-human-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  needs-human:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Ask GitHub for the labels: re-running an old run would reuse its old event.
+      - name: Check for the needs-human label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELS_PATH: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels
+        run: |
+          labels="$(gh api --paginate "$LABELS_PATH" --jq '.[].name')"
+          if grep -qixF 'needs-human' <<< "$labels"; then
+            echo "::error::A person must answer the question in this pull request, then remove the needs-human label."
+            exit 1
+          fi
+          echo "No needs-human label."
