@@ -11,6 +11,9 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const url = `${SITE.url}/articles/${post.id}/`;
+// Add the site name only when the whole <title> stays within 60 characters.
+const fullTitle = `${post.data.title} · ${SITE.name}`;
+const title = fullTitle.length <= 60 ? fullTitle : post.data.title;
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const blogPosting = {
@@ -30,7 +33,7 @@ const blogPosting = {
 ---
 
 <BaseLayout
-  title={`${post.data.title} · ${SITE.name}`}
+  title={title}
   description={post.data.description}
   ogType="article"
   schema={[blogPosting]}
