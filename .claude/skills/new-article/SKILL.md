@@ -21,8 +21,7 @@ description: Scaffold a new article for mohamedazouz.com with SEO-complete front
    ---
    ```
 
-4. Body: follow `.claude/rules/content.md` (British English, first person, people-first,
-   no confidential employer detail, no job-seeking wording). Use `##` for sections — the
+4. Body: follow the private content rules if they are available locally. Use `##` for sections — the
    page already has the `<h1>`. Aim for one clear idea; 600–1200 words.
 5. Keep `draft: true` unless the user explicitly says to publish. Publishing the first
    non-draft post automatically removes `noindex` from `/articles/` and adds it to the sitemap.

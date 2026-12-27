@@ -24,3 +24,7 @@ Thumbs.db
 
 # Claude Code — personal (non-shared) settings
 .claude/settings.local.json
+
+# Private rules and skills, linked locally (no trailing slash: links are not folders)
+.claude/rules/content.md
+.claude/skills/update-profile
