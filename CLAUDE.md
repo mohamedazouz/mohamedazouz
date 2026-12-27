@@ -29,14 +29,15 @@ built with Bun, deployed to GitHub Pages (custom domain via Cloudflare DNS).
 Always follow the rules in `.claude/rules/`:
 
 - `versioning.md` — signed commits, conventional commits, never commit/push without OK
-- `content.md` — voice, confidentiality, no job-seeking wording
 - `seo.md` — per-page SEO requirements and the zero-JS constraint
+
+Private content rules are linked locally when available.
+Use actual held job titles.
 
 ## Skills
 
 - `/new-article` — scaffold a new article with SEO-complete frontmatter
 - `/seo-audit` — build and verify every page's SEO
-- `/update-profile` — edit bio/About/consts in the agreed voice
 
 ## Gotchas
 

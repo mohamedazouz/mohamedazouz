@@ -14,9 +14,8 @@ export const PERSON = {
   name: 'Mohamed Azouz',
   givenName: 'Mohamed',
   familyName: 'Azouz',
-  // Headline is positioning, shown on Home and About: broad on purpose (no single domain,
-  // no title claim). jobTitle sits next to worksFor (Skydance) in JSON-LD, so it is the
-  // actual title held there.   keeps each phrase on one line when it wraps on mobile.
+  // Headline is shown on Home and About. Non-breaking spaces keep each phrase on one line
+  // when it wraps on mobile. jobTitle is the actual held title.
   headline: 'Engineering Leader · Agentic AI · Platforms at Scale · London',
   jobTitle: 'Engineering Manager',
   description:
