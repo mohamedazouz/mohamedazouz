@@ -1,7 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { PAGES, PERSON, LINKS, SITE } from '../consts';
+
+const [latest] = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 
 // Ties the home page (the page that ranks for the name) to the Person entity.
 const homePage = {
@@ -34,7 +39,8 @@ const homePage = {
     <p><a href="/about/">More about me →</a></p>
     <SocialLinks size={20} />
     <div class="soon">
-      <span class="label">// writing — coming soon</span>
+      <span class="label">// writing</span>
+      {latest && <p><a href={`/articles/${latest.id}/`}>{latest.data.title}</a></p>}
       <p>Notes on engineering leadership, streaming at scale, and building with AI agents.</p>
     </div>
   </section>

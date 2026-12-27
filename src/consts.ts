@@ -84,7 +84,7 @@ export const PAGES = {
   articles: {
     title: 'Articles · Mohamed Azouz',
     description:
-      'Notes by Mohamed Azouz on engineering leadership, streaming platforms at scale, AI-driven development and building with agentic AI. First post coming soon.',
+      'Notes by Mohamed Azouz, engineering leader in London, on leadership, streaming platforms at scale, AI-driven development and building with agentic AI.',
   },
   notFound: {
     title: 'Page not found · Mohamed Azouz',
