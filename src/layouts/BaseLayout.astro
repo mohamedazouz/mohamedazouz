@@ -11,6 +11,9 @@ interface Props {
   noindex?: boolean;
   schema?: Record<string, unknown>[];
   ogType?: 'website' | 'profile' | 'article';
+  image?: string;
+  imageAlt?: string;
+  publishedTime?: string;
 }
 
 const props = Astro.props;

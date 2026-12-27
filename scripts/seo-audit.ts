@@ -19,6 +19,13 @@ const attr = (html: string, re: RegExp) => html.match(re)?.[1]?.trim();
 const decode = (s = '') =>
   s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
+// Width and height are stored at fixed offsets in the PNG header.
+const pngSize = (file: string): string | undefined => {
+  const png = readFileSync(file);
+  if (png.length < 24 || png.toString('latin1', 1, 4) !== 'PNG') return undefined;
+  return `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+};
+
 if (!existsSync(DIST)) {
   console.error('dist/ not found — run `bun run build` first.');
   process.exit(1);
@@ -52,6 +59,15 @@ for (const file of pages) {
   if (h1s !== 1) err(rel, `${h1s} <h1> elements (want 1)`);
   for (const p of ['og:title', 'og:description', 'og:image', 'og:url']) {
     if (!html.includes(`property="${p}"`)) err(rel, `missing ${p}`);
+  }
+  const ogImage = attr(html, /<meta property="og:image" content="([^"]*)"/);
+  if (ogImage) {
+    const imageFile = ogImage.startsWith(`${SITE}/`) ? join(DIST, new URL(ogImage).pathname) : undefined;
+    if (!imageFile || !existsSync(imageFile)) err(rel, `og:image not found in dist: ${ogImage}`);
+    else {
+      const size = pngSize(imageFile);
+      if (size !== '1200x630') err(rel, `og:image is ${size ?? 'not a PNG'} (want 1200x630): ${ogImage}`);
+    }
   }
   if (!html.includes('name="twitter:card"')) err(rel, 'missing twitter:card');
   if (!/<html lang="en-GB"/.test(html)) err(rel, 'missing lang="en-GB"');

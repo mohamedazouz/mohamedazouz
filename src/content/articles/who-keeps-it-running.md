@@ -2,6 +2,8 @@
 title: "Anyone can build it with AI. Who keeps it running?"
 description: "AI has made building software cheaper, but it hasn't made anyone accountable. What ownership means, whether AI can own it, and five questions before launch."
 date: 2026-12-27
+image: "/og/who-keeps-it-running.png"
+imageAlt: "Anyone can build it with AI. Who keeps it running? Article by Mohamed Azouz"
 tags: ["engineering-leadership", "ai-driven-development"]
 ---
 
